@@ -1,0 +1,15 @@
+<IfModule mod_rewrite.c>
+  # activar mod_rewrite
+  RewriteEngine on 
+  ErrorDocument 404 /proyecto-php-poo/index.php/error/
+
+  RewriteCond %{SCRIPT_FILENAME} !-d 
+  RewriteCond %{SCRIPT_FILENAME} !-f
+  
+  RewriteRule ^(.*)/(.*)$ index.php?controller=$1&action=$2 [L,QSA]
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^(.*)$ - [L]
+  RewriteCond %{THE_REQUEST} \s/+index\.php([/?\s]|$) [NC]
+  RewriteRule ^index\.php$ / [R=301,L]
+
+</IfModule>

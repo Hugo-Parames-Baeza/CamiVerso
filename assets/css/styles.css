@@ -1,0 +1,452 @@
+:root {
+  --bg: #fff;
+  --yellow: #d6ff38;
+  --yellow-dark: #7c931e;
+  --black: #000;
+}
+
+/*************************************************************GENERALES*************************************************************/
+
+* {
+  padding: 0px;
+  margin: 0px;
+  font-family: sans-serif;
+  font-weight: bold;
+  font-style: normal;
+  box-sizing: border-box;
+}
+ul {
+  list-style: none;
+}
+a {
+  text-decoration: none;
+  color: var(--black);
+}
+
+/* DISPLAY FLEX */
+#header,
+#logo,
+#menu ul,
+#menu ul li,
+#content,
+#lateral,
+form,
+form div,
+#central,
+#central > div .product,
+#footer,
+#central > div.registro,
+#central > div .product > div:last-child {
+  display: flex !important;
+}
+
+/* Centrado del eje secundario en el centro */
+#header,
+#logo,
+#menu ul,
+#menu ul li,
+#central > div.productos,
+#central > div .product,
+#footer,
+#central > div.registro,
+#central > div .product > div:last-child {
+  align-items: center;
+}
+
+/* Centrado del eje principal */
+#header,
+#logo,
+#menu ul li,
+#footer,
+#central > div.registro {
+  justify-content: center;
+}
+
+#logo img,
+#central > div > table img {
+  width: 50%;
+}
+
+#logo img,
+#central,
+#carrito,
+#login,
+#lateral p.alert_green {
+  padding: 1rem;
+}
+
+#logo img:hover,
+#menu,
+#lateral,
+.button,
+#central > div .product a:last-child {
+  background-color: var(--yellow);
+}
+
+#menu,
+#footer {
+  height: 5vh;
+}
+#menu ul,
+#menu ul li,
+#menu ul li::before {
+  height: 100%;
+}
+#menu ul,
+#lateral,
+#central > div .product,
+#central > div .no {
+  justify-content: space-around;
+}
+#central .product {
+  justify-content: space-between !important;
+}
+#menu ul li,
+#carrito ul li:first-child,
+#login li {
+  position: relative;
+}
+
+#menu ul li a,
+#carrito ul li a {
+  color: var(--black);
+}
+
+#menu ul li a,
+#carrito h3,
+#login h3,
+#carrito ul li a {
+  text-transform: uppercase;
+}
+
+#login label,
+#login a,
+#login h3,
+#carrito ul li,
+form div *,
+#login li a {
+  font-size: 2vh;
+}
+
+#lateral,
+form,
+#central,
+#central > div.registro,
+#central > div .product,
+#central > div .product > div:last-child {
+  flex-direction: column !important;
+}
+#central > div.registro.producto {
+  flex-direction: row !important;
+  gap: 2%;
+}
+
+/********************************************* HEADER *********************************************/
+#header {
+  height: 15vh;
+  padding-inline: 0.5rem;
+}
+
+#logo img {
+  border-radius: 20px;
+  transition: background-color ease 1s;
+}
+
+#menu {
+  border-block: 3px solid black;
+}
+
+#menu ul li {
+  flex: 1 1 100px;
+}
+#menu ul li a {
+  font-size: 1.5vh;
+  overflow-x: hidden;
+  z-index: 1000;
+}
+#menu ul li::before {
+  content: "";
+  background-image: linear-gradient(to top, white 0 50%, transparent 50% 100%);
+  background-size: 100% 200%;
+  position: absolute;
+  width: 100%;
+  transition: background-position ease 0.3s;
+}
+
+#menu ul li:hover::before {
+  background-position: 0 100%;
+  cursor: pointer;
+}
+#menu ul li:hover a {
+  text-shadow: 0 0 3px black;
+}
+#menu ul li a:hover {
+  text-decoration: underline;
+}
+
+/********************************************************** MAIN **********************************************************/
+#content {
+  height: 75vh;
+}
+
+/****************************** SIDEBAR ******************************/
+#lateral {
+  flex: 0.2 1 100px;
+}
+
+#login {
+  background-color: var(--black);
+}
+
+#login label,
+#login a,
+#login h3 {
+  color: var(--bg);
+}
+
+#carrito h3,
+#login h3 {
+  text-align: center;
+  margin-bottom: 1rem;
+  font-size: 3vh;
+}
+
+#carrito ul li:first-child,
+#login li {
+  width: fit-content;
+}
+
+#carrito ul li:first-child::before,
+#login li::before {
+  content: "";
+  background-image: linear-gradient(
+    to right,
+    black 0 50%,
+    transparent 50% 100%
+  );
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  width: 100%;
+  height: 15%;
+  position: absolute;
+  bottom: 0;
+  transition: background-position ease 0.3s;
+}
+
+#carrito ul li:first-child:hover::before,
+#login ul li:hover:before {
+  background-position: 0 0;
+}
+
+form * {
+  margin-block: 0.3vh;
+}
+
+form div * {
+  width: fit-content;
+  margin-inline: auto;
+  padding: 0.2rem 3rem;
+  border: 2px solid var(--bg);
+  background-color: var(--black);
+  color: #fff;
+  transition: all ease 0.3s;
+}
+
+#lateral form div *:hover {
+  background-color: var(--bg);
+  color: unset;
+  cursor: pointer;
+  text-decoration: underline;
+}
+#login li::before,
+#login a::before {
+  background-image: linear-gradient(
+    to right,
+    white 0 50%,
+    transparent 50% 100%
+  );
+}
+
+/********************************* CENTRAL *********************************/
+#central {
+  flex: 0.8 1 100px;
+  align-items: start;
+}
+
+/*! Aquellos que sean productos */
+#central > div.productos {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  justify-items: center;
+  overflow-y: scroll;
+  scrollbar-width: none;
+  gap: 5%;
+}
+
+#central > .productos .product {
+  /*! Card de cada producto*/
+  border-radius: 5%;
+  background-color: rgb(232, 232, 232);
+  width: 70%;
+  padding: 7% 2% 4%;
+  gap: 2vh;
+  text-align: center;
+  font-size: 2vh;
+}
+
+#central > div .product > div:last-child {
+  gap: 1vh;
+  width: 100%;
+  justify-content: start;
+}
+
+#central > div .product p,
+#central > div .product h2,
+#central > div .product a {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  margin-top: 5%;
+}
+#central > div .product > a:first-child {
+  margin: auto;
+  width: 45%;
+}
+
+#central > div .product img,
+#central > div img {
+  width: 100%;
+}
+
+#central > div .product h2:hover {
+  text-decoration: underline;
+}
+
+#central > div .product a:last-child {
+  padding: 1% 2%;
+  transition: all ease 0.1s;
+}
+
+#central > div .product a:last-child:hover {
+  background-color: var(--yellow-dark);
+  color: #fff;
+}
+/*! Aquellas pantallas que no muestran productos, sino mas bien formularios o el detalle de un producto */
+#central > div.registro {
+  width: 100%;
+  height: 100%;
+}
+#central > div.registro.create {
+  overflow-y: scroll;
+  justify-content: start;
+}
+#central > div.registro h1 {
+  text-align: center;
+}
+#central > div.registro form {
+  width: 30%;
+}
+#central > div.registro form img.thumb {
+  width: 10%;
+}
+
+#central > div.registro.producto:last-child {
+  font-size: 3vh;
+}
+#central > div.registro.producto > div:first-child {
+  width: 15%;
+}
+
+#central > div.registro.producto .data > a,
+#central > div.registro.producto .data > p:last-child,
+#central form label,
+#central form input,
+#central form select,
+.button {
+  font-size: 2vh;
+}
+
+#central > div.tabla {
+  margin-top: 2%;
+  overflow-y: scroll;
+  width: 100%;
+}
+#central form.estado input[type="submit"],
+#central form.estado select {
+  width: fit-content;
+}
+.button:hover {
+  background-color: var(--yellow-dark);
+  color: var(--bg);
+}
+
+/*! Aquellas pantallas que contienen tablas */
+#central > div.tabla > table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 2px solid var(--black);
+}
+
+#central > div.tabla > table a.button.restar,
+#central > div.tabla > table a.button.sumar {
+  background-color: var(--yellow-dark);
+  display: block;
+  padding: 0.3rem;
+  margin: auto;
+  margin-block: 10%;
+  color: white;
+  font-size: 2vh;
+}
+#central > div.tabla > table a.button.button-red {
+  background-color: var(--black);
+}
+#central > div.tabla > table a.button:hover {
+  transform: scale(1.02);
+}
+
+th,
+td {
+  border: 1px solid gray;
+  padding: 8px;
+  text-align: center;
+  font-size: 2vh;
+}
+
+th {
+  background-color: #f2f2f2;
+  font-weight: bold;
+}
+
+tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+tr:hover {
+  background-color: #ebebeb;
+}
+/* FOOTER */
+#footer {
+  background-color: var(--black);
+  color: var(--bg);
+  border-top: 3px solid var(--yellow);
+}
+
+@media (1024px <= width < 1440px) {
+  #central > div.productos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (width < 1024px) {
+  #central {
+    overflow-y: scroll;
+    scrollbar-width: none;
+  }
+  #central > div.productos {
+    grid-template-columns: repeat(1, 1fr);
+  }
+  #central > .productos .product {
+    width: 30vw;
+  }
+}
